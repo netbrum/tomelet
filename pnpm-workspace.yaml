@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+engineStrict: true
+minimumReleaseAgeExclude:
+  - "@fontsource-variable/ibm-plex-sans@6.0.0"
+  - "@fontsource-variable/source-sans-3@6.0.0"

@@ -1,0 +1,1 @@
+ALTER TABLE "solution_vote" ADD CONSTRAINT "solution_vote_solution_id_user_id_unique" UNIQUE("solution_id","user_id");

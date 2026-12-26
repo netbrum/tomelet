@@ -1,0 +1,1048 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4d600a46-812a-4022-9437-7b8597ef410d",
+  "prevIds": [
+    "02ff4924-8b6c-40ed-9a1b-6935bdea9afe"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "problem"
+      ],
+      "writes": [
+        "s|tbl|public.problem",
+        "n|tbl|public.problem",
+        "e|tbl|public.problem",
+        "n|rel|public.problem",
+        "n|type|public.problem",
+        "n|rel|public.problem_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution"
+      ],
+      "writes": [
+        "s|tbl|public.solution",
+        "n|tbl|public.solution",
+        "e|tbl|public.solution",
+        "n|rel|public.solution",
+        "n|type|public.solution",
+        "n|rel|public.solution_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution_resource"
+      ],
+      "writes": [
+        "s|tbl|public.solution_resource",
+        "n|tbl|public.solution_resource",
+        "e|tbl|public.solution_resource",
+        "n|rel|public.solution_resource",
+        "n|type|public.solution_resource",
+        "n|rel|public.solution_resource_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution_vote"
+      ],
+      "writes": [
+        "s|tbl|public.solution_vote",
+        "n|tbl|public.solution_vote",
+        "e|tbl|public.solution_vote",
+        "n|rel|public.solution_vote",
+        "n|type|public.solution_vote",
+        "n|rel|public.solution_vote_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "problem",
+        "idx_problem_category_created_at"
+      ],
+      "writes": [
+        "s|idx|public.idx_problem_category_created_at",
+        "n|idx|public.idx_problem_category_created_at",
+        "e|idx|public.idx_problem_category_created_at",
+        "n|rel|public.idx_problem_category_created_at"
+      ],
+      "reads": [
+        "n|tbl|public.problem",
+        "n|sch|public",
+        "n|col|public.problem.category",
+        "n|col|public.problem.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "problem",
+        "idx_problem_name_trgm"
+      ],
+      "writes": [
+        "s|idx|public.idx_problem_name_trgm",
+        "n|idx|public.idx_problem_name_trgm",
+        "e|idx|public.idx_problem_name_trgm",
+        "n|rel|public.idx_problem_name_trgm"
+      ],
+      "reads": [
+        "n|tbl|public.problem",
+        "n|sch|public",
+        "n|col|public.problem.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "solution",
+        "idx_solution_problem_id_score"
+      ],
+      "writes": [
+        "s|idx|public.idx_solution_problem_id_score",
+        "n|idx|public.idx_solution_problem_id_score",
+        "e|idx|public.idx_solution_problem_id_score",
+        "n|rel|public.idx_solution_problem_id_score"
+      ],
+      "reads": [
+        "n|tbl|public.solution",
+        "n|sch|public",
+        "n|col|public.solution.problem_id",
+        "n|col|public.solution.score"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "solution",
+        "idx_solution_submitted_by_user_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_solution_submitted_by_user_id",
+        "n|idx|public.idx_solution_submitted_by_user_id",
+        "e|idx|public.idx_solution_submitted_by_user_id",
+        "n|rel|public.idx_solution_submitted_by_user_id"
+      ],
+      "reads": [
+        "n|tbl|public.solution",
+        "n|sch|public",
+        "n|col|public.solution.submitted_by_user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "solution_resource",
+        "idx_solution_resource_solution_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_solution_resource_solution_id",
+        "n|idx|public.idx_solution_resource_solution_id",
+        "e|idx|public.idx_solution_resource_solution_id",
+        "n|rel|public.idx_solution_resource_solution_id"
+      ],
+      "reads": [
+        "n|tbl|public.solution_resource",
+        "n|sch|public",
+        "n|col|public.solution_resource.solution_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "solution_vote",
+        "idx_solution_vote_user_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_solution_vote_user_id",
+        "n|idx|public.idx_solution_vote_user_id",
+        "e|idx|public.idx_solution_vote_user_id",
+        "n|rel|public.idx_solution_vote_user_id"
+      ],
+      "reads": [
+        "n|tbl|public.solution_vote",
+        "n|sch|public",
+        "n|col|public.solution_vote.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution"
+      ],
+      "writes": [
+        "s|fk|public.solution.solution_problem_id_problem_id_fkey",
+        "n|fk|public.solution.solution_problem_id_problem_id_fkey",
+        "e|fk|public.solution.solution_problem_id_problem_id_fkey",
+        "n|con|public.solution.solution_problem_id_problem_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.solution",
+        "n|sch|public",
+        "n|tbl|public.problem",
+        "n|sch|public",
+        "n|col|public.solution.problem_id",
+        "n|col|public.problem.id",
+        "e|uniqueness|public.problem.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution"
+      ],
+      "writes": [
+        "s|fk|public.solution.solution_submitted_by_user_id_user_id_fkey",
+        "n|fk|public.solution.solution_submitted_by_user_id_user_id_fkey",
+        "e|fk|public.solution.solution_submitted_by_user_id_user_id_fkey",
+        "n|con|public.solution.solution_submitted_by_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.solution",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.solution.submitted_by_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution_resource"
+      ],
+      "writes": [
+        "s|fk|public.solution_resource.solution_resource_solution_id_solution_id_fkey",
+        "n|fk|public.solution_resource.solution_resource_solution_id_solution_id_fkey",
+        "e|fk|public.solution_resource.solution_resource_solution_id_solution_id_fkey",
+        "n|con|public.solution_resource.solution_resource_solution_id_solution_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.solution_resource",
+        "n|sch|public",
+        "n|tbl|public.solution",
+        "n|sch|public",
+        "n|col|public.solution_resource.solution_id",
+        "n|col|public.solution.id",
+        "e|uniqueness|public.solution.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution_vote"
+      ],
+      "writes": [
+        "s|fk|public.solution_vote.solution_vote_solution_id_solution_id_fkey",
+        "n|fk|public.solution_vote.solution_vote_solution_id_solution_id_fkey",
+        "e|fk|public.solution_vote.solution_vote_solution_id_solution_id_fkey",
+        "n|con|public.solution_vote.solution_vote_solution_id_solution_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.solution_vote",
+        "n|sch|public",
+        "n|tbl|public.solution",
+        "n|sch|public",
+        "n|col|public.solution_vote.solution_id",
+        "n|col|public.solution.id",
+        "e|uniqueness|public.solution.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "solution_vote"
+      ],
+      "writes": [
+        "s|fk|public.solution_vote.solution_vote_user_id_user_id_fkey",
+        "n|fk|public.solution_vote.solution_vote_user_id_user_id_fkey",
+        "e|fk|public.solution_vote.solution_vote_user_id_user_id_fkey",
+        "n|con|public.solution_vote.solution_vote_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.solution_vote",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.solution_vote.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "problem",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "solution",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "solution_resource",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "solution_vote",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "category",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "problem_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "submitted_by_user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "score",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "solution_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "source_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "source_excerpt",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "solution_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "value",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "idx_problem_category_created_at",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "category",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "idx_problem_name_trgm",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": {
+              "name": "gin_trgm_ops",
+              "default": false
+            }
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "gin",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "idx_solution_problem_id_score",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "problem_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "score",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "idx_solution_submitted_by_user_id",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "submitted_by_user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "idx_solution_resource_solution_id",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "solution_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "idx_solution_vote_user_id",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "solution_problem_id_problem_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "problem_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "problem",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "solution_submitted_by_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "submitted_by_user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "solution_resource_solution_id_solution_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "solution_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "solution",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "solution_vote_solution_id_solution_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "solution_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "solution",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "solution_vote_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "solution_vote_pkey",
+        "columns": [
+          "solution_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "problem",
+        "name": "problem_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution",
+        "name": "solution_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_resource",
+        "name": "solution_resource_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "solution_vote",
+        "name": "solution_vote_value_check",
+        "value": "\"value\" in (-1, 1)",
+        "entityType": "checks"
+      }
+    }
+  ]
+}
