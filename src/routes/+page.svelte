@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { authClient } from "#lib/auth-client.ts";
   import { getSearchProblems } from "#lib/data.remote.ts";
   import { Input, Heading, A, Spinner } from "flowbite-svelte";
   import { onDestroy } from "svelte";
@@ -35,6 +36,8 @@
   }
 
   onDestroy(() => clearTimeout(timeout));
+
+  const session = authClient.useSession();
 </script>
 
 <div class="grid grow place-items-center p-2">
@@ -63,8 +66,9 @@
 
     {#if problems}
       <div class="flex flex-col gap-2.5">
-        {#each problems as problem (problem.id)}
+        {#each problems as problem, i (problem.id)}
           <A color="secondary" href="/problems/{problem.id}">
+            {i + 1}.
             {problem.name}
           </A>
         {:else}
@@ -72,15 +76,16 @@
         {/each}
       </div>
     {/if}
-
-    <A color="gray" class="mt-4 block underline" href="/missing-problem">
-      Can't find your problem?
-    </A>
   </main>
 </div>
 
-<footer class="mt-auto p-2">
+<footer class="mt-auto flex items-center justify-between gap-2.5 p-2">
   <p>
     Tomelet v{TOMELET_VERSION}
   </p>
+  {#if $session.data}
+    <A color="secondary" href="/dashboard">Dashboard</A>
+  {:else}
+    <A color="secondary" href="/login">Login</A>
+  {/if}
 </footer>

@@ -22,6 +22,7 @@
   } from "flowbite-svelte-icons";
   import type { PageProps } from "./$types";
   import { refreshAll } from "$app/navigation";
+  import { page } from "$app/state";
 
   let { data }: PageProps = $props();
 
@@ -34,6 +35,7 @@
   async function rate(solutionId: string, current: number | null | undefined, value: 1 | -1) {
     voting = true;
     voteFailed = false;
+
     try {
       await castVote({ solutionId, value: current === value ? 0 : value });
     } catch {
@@ -44,6 +46,8 @@
 
     await refreshAll();
   }
+
+  let hash = page.url.hash;
 </script>
 
 <svelte:head>
@@ -58,10 +62,12 @@
 
   <header class="space-y-3">
     <Badge color="gray" class="capitalize">{problem.category}</Badge>
-    <Heading tag="h1" class="text-3xl">{problem.name}</Heading>
+    <Heading tag="h1">{problem.name}</Heading>
     <p>{problem.description}</p>
 
-    <A href="/problems/{problem.id}/new-solution">Add solution</A>
+    {#if data.canCreateSolution}
+      <A href="/problems/{problem.id}/new-solution">Add solution</A>
+    {/if}
   </header>
 
   {#if voteFailed}
@@ -72,7 +78,13 @@
     {#each problem.solutions as solution (solution.id)}
       {const myVote = $derived(solution.votes?.[0])}
       {const top = $derived(topScore > 0 && solution.score === topScore)}
-      <Card class="max-w-none space-y-4 p-5 {top ? 'ring-2 ring-primary-500' : ''}">
+      {const linkedTo = $derived(solution.id === hash.slice(1))}
+      <Card
+        id={solution.id}
+        class="max-w-none space-y-4 p-5 {top ? 'ring-2 ring-primary-500' : ''} {linkedTo
+          ? 'ring-2 ring-secondary-500'
+          : ''}"
+      >
         {#if top}
           <Badge color="primary" class="w-fit gap-1">Top solution</Badge>
         {/if}

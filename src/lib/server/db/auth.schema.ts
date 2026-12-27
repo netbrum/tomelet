@@ -11,7 +11,11 @@ export const user = pgTable("user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
-  isAnonymous: boolean("is_anonymous").default(false)
+  isAnonymous: boolean("is_anonymous").default(false),
+  role: text("role"),
+  banned: boolean("banned"),
+  banReason: text("ban_reason"),
+  banExpires: timestamp("ban_expires", { precision: 6, withTimezone: true })
 });
 
 export const session = pgTable(
@@ -28,7 +32,8 @@ export const session = pgTable(
     userAgent: text("user_agent"),
     userId: text("user_id")
       .notNull()
-      .references(() => user.id, { onDelete: "cascade" })
+      .references(() => user.id, { onDelete: "cascade" }),
+    impersonatedBy: text("impersonated_by")
   },
   (table) => [index("session_userId_idx").on(table.userId)]
 );

@@ -1,8 +1,24 @@
 import { db } from "#lib/server/db/index.ts";
 import { error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
+import { auth } from "#lib/server/auth.ts";
 
 export const load: PageServerLoad = async (event) => {
+  let canCreateSolution = false;
+
+  try {
+    const allowed = await auth.api.userHasPermission({
+      body: {
+        permissions: { solution: ["create"] }
+      },
+      headers: event.request.headers
+    });
+
+    canCreateSolution = allowed.success;
+  } catch {
+    // ...
+  }
+
   const problem = await db.query.problem.findFirst({
     where: {
       id: event.params.problemId
@@ -13,7 +29,7 @@ export const load: PageServerLoad = async (event) => {
           resources: true,
           votes: {
             where: {
-              userId: event.locals.user?.id
+              userId: event.locals.user?.id ?? ""
             }
           }
         },
@@ -29,6 +45,7 @@ export const load: PageServerLoad = async (event) => {
   }
 
   return {
-    problem
+    problem,
+    canCreateSolution
   };
 };

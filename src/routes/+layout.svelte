@@ -1,6 +1,5 @@
 <script lang="ts">
   import "./layout.css";
-  import favicon from "#lib/assets/favicon.svg";
   import "@fontsource-variable/source-sans-3";
   import type { Snippet } from "svelte";
 
@@ -8,7 +7,6 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" href={favicon} />
   <title>Tomelet</title>
 </svelte:head>
 
